@@ -1,37 +1,38 @@
-# Render Kasir kit v1 — "Nol Selisih" (kasir vs banker)
-# 53.87 dtk, 1617 frame, 1080x1920 @30fps, komposisi "Video", VIDEO=02_kasir_v1.
-# Adaptasi pola render.yml TERBUKTI (repo ludigaming48-tech/timbangan-kit,
-# run timbangan 12/12 chunk hijau; pola asal majapahit-kit/barber-kit):
+# Render Kasir kit v2 — "Trik Kasir Kembalian Pas" (kasir vs pelanggan tetap)
+# 57.5 dtk, 1725 frame, 1080x1920 @30fps, komposisi "Video", VIDEO=02_kasir_v2.
+# Adaptasi pola render.yml TERBUKTI (repo ludigaming48-tech/kasir-kit v1,
+# run kasir v1 10/10 chunk hijau; pola asal timbangan-kit/majapahit-kit):
 # matrix chunks paralel + upload frames tiap chunk sebagai artifact;
 # mux dilakukan lokal setelah unduh artifact.
-# Bedanya: 10 chunk (9x165 + 1x132 = 1617f); TANPA AUDIO (timing kata estimasi,
+# Bedanya: 10 chunk (9x173 + 1x168 = 1725f); TANPA AUDIO (timing kata estimasi,
 # voice: null); look default full; repo root = isi code/ (bukan subdir code/).
+# Branch kasir-v2 (JANGAN sentuh main v1).
 # Pelajaran yang JANGAN diulang: CLI bare-directory -> mp4 (pakai .mp4 eksplisit);
 # renderFrames API tidak membaca remotion.config.ts -> alias @story hilang
 # (pakai CLI mp4 + ffmpeg ekstrak, nomor frame GLOBAL via -start_number).
 #
 # Cara pakai:
-#   1. Push repo ini ke main.
-#   2. Tab Actions > "Render Kasir kit chunks" > Run workflow >
+#   1. Push branch kasir-v2.
+#   2. Tab Actions > "Render Kasir v2 kit chunks" > Run workflow >
 #      mode: test, frames: 0-29 — dulu (30 frame, validasi pipeline).
 #      LIHAT frame di artifact: harus tokoh + set, BUKAN blank/hitam.
 #      Bila blank, ulangi test dengan scale: 0.5.
 #   3. Kalau test lolos, Run workflow > mode: full — 10 job paralel,
 #      total dinding ~15-20 menit. look: full, scale: 1.
-#   4. Download 10 artifact kasir-c01..c10, gabung jadi 1617 frame,
+#   4. Download 10 artifact kasir-v2-c01..c10, gabung jadi 1725 frame,
 #      mux lokal jadi video 1080p (tanpa suara).
 #
-# Kualitas: scale 1 dulu. Artifact total ~1617 JPEG, di bawah jatah
+# Kualitas: scale 1 dulu. Artifact total ~1725 JPEG, di bawah jatah
 # 500 MB akun Free (repo PUBLIK: runner + menit gratis tanpa batas).
 # TIDAK ada mining / crypto — ini render video biasa (Remotion + Three.js).
 
-name: Render Kasir kit chunks
+name: Render Kasir v2 kit chunks
 
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "test = 1 job, rentang frames input (validasi pipeline); full = 10 rentang paralel, 1617 frame"
+        description: "test = 1 job, rentang frames input (validasi pipeline); full = 10 rentang paralel, 1725 frame"
         required: true
         default: test
         type: choice
@@ -46,7 +47,7 @@ on:
       video:
         description: "Folder video di src/videos/"
         required: true
-        default: "02_kasir_v1"
+        default: "02_kasir_v2"
         type: string
       look:
         description: "Tier cahaya kit: lite atau full (default full)"
@@ -107,12 +108,12 @@ jobs:
           echo "frames rendered:"; ls out/frames-test | wc -l; ls out/frames-test | head -3
       - uses: actions/upload-artifact@v4
         with:
-          name: kasir-test
+          name: kasir-v2-test
           path: out/frames-test
           retention-days: 5
           if-no-files-found: error
 
-  # ---- Mode full: 10 job paralel, 1617 frame (0..1616) ----
+  # ---- Mode full: 10 job paralel, 1725 frame (0..1724) ----
   # Dua job (a/b), bukan satu matrix dengan job-level `if`: konteks `matrix`
   # TIDAK tersedia di job-level `if` (dispatch 422). Langkah render dibagi
   # lewat YAML anchor &render_steps / *render_steps.
@@ -125,15 +126,15 @@ jobs:
       matrix:
         include:
           - chunk: "c01"
-            range: "0-164"
+            range: "0-172"
           - chunk: "c02"
-            range: "165-329"
+            range: "173-345"
           - chunk: "c03"
-            range: "330-494"
+            range: "346-518"
           - chunk: "c04"
-            range: "495-659"
+            range: "519-691"
           - chunk: "c05"
-            range: "660-824"
+            range: "692-864"
     steps: &render_steps
       - uses: actions/checkout@v4
       - name: Setup Node 24
@@ -167,7 +168,7 @@ jobs:
           echo "frames rendered:"; ls "out/frames-${{ matrix.chunk }}" | wc -l
       - uses: actions/upload-artifact@v4
         with:
-          name: kasir-${{ matrix.chunk }}
+          name: kasir-v2-${{ matrix.chunk }}
           path: out/frames-${{ matrix.chunk }}
           retention-days: 5
           if-no-files-found: error
@@ -181,13 +182,13 @@ jobs:
       matrix:
         include:
           - chunk: "c06"
-            range: "825-989"
+            range: "865-1037"
           - chunk: "c07"
-            range: "990-1154"
+            range: "1038-1210"
           - chunk: "c08"
-            range: "1155-1319"
+            range: "1211-1383"
           - chunk: "c09"
-            range: "1320-1484"
+            range: "1384-1556"
           - chunk: "c10"
-            range: "1485-1616"
+            range: "1557-1724"
     steps: *render_steps

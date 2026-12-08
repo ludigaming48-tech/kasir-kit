@@ -1,0 +1,11 @@
+[hook] Kasir ini kelihatan ramah melayani antrean, padahal setiap hari dia mengantongi selisih uang tanpa menyentuh brankas.
+[screen_hook] Lihat angkanya. Total belanja tiga puluh delapan ribu, dibayar lima puluh ribu.
+[modus] Modusnya simpel. Saat pembeli buru-buru, dia menyelipkan item murah ekstra lalu langsung menekan enter.
+[victim1] Awalnya cuma selisih tiga sampai lima ribu rupiah. Pembeli langsung pulang tanpa mengecek struk.
+[excuse] Kalau ada yang protes, dia pasang wajah polos dan menyalahkan sistem kasir yang katanya error.
+[investigate] Sampai seorang pelanggan tetap mencatat semua belanjaannya dan mencocokkannya dengan rekaman CCTV.
+[proof] Struk belanja dibandingkan satu per satu, dan kejanggalannya langsung terlihat jelas.
+[reveal] Item tambahan itu selalu di-void diam-diam setelah pembeli pergi, lalu uang selisihnya masuk saku.
+[mechanism] Layar kasir tidak tahu barang apa yang dibawa pulang, dia cuma menghitung apa yang diketik kasir.
+[confront] Saat pemilik toko datang membawa bukti struk dan rekaman, kasir itu langsung berkeringat dingin.
+[end] Pas ditanya alasannya, dia cuma nyengir: Kan cuma selisih receh, Bos.
