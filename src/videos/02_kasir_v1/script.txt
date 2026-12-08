@@ -1,0 +1,6 @@
+[hook] Layar mesin kasir selalu nunjukin angka nol selisih tapi uang di laci dan stok toko tiap minggu terus menghilang.
+[setup] Di toko kelontong ini pengawasnya duduk santai main hape sambil senyum dan bilang tenang semuanya tercatat otomatis di sistem kok.
+[herring] Kasir yang curiga sempat manggil mekanik buat ngecek mesin kasir keluar ongkos lumayan tapi laci tetap saja tekor dan layarnya tetap bilang nol selisih.
+[turn] Rekap harian bahkan sudah dicap sah namun saat para pegawai nyocokin catatan manual bareng ternyata selisihnya selalu muncul di jam yang sama.
+[reveal] Bersama polisi mereka ngecek ruang bengkel belakang toko dan nemuin kotak sakelar rahasia dengan kabel tersembunyi yang terhubung langsung ke hape si pengawas.
+[punchline] Sinyal manipulasi bikin layar kasir tetap rapi padahal uangnya dibelokkin diam diam dan si pengawas cuma nyengir bilang kan di layar tulisannya tetap nol selisih.
