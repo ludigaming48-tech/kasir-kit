@@ -153,7 +153,7 @@ export function stage(f: number): Stage {
         who: 'cop',
         p: [11.35, 0, 0.35],
         ...seq(lf, [
-          [0, 'walk', 'stern' as any],
+          [0, 'walk', 'angry'],
           [16, 'point', 'angry'],
           [W('reveal', 'kotak'), 'eureka', 'shock'],
         ]),
